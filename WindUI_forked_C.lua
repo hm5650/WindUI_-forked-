@@ -6448,6 +6448,8 @@ local ah=a.load'C'(af)
 ag.ParagraphFrame=ah
 if af.Monospace then
 local dl=ah.UIElements.Desc
+local fi=table.find(aa.FontObjects,dl)
+if fi then table.remove(aa.FontObjects,fi) end
 pcall(function()
 dl.FontFace=Font.fromEnum(Enum.Font.Code)
 dl.RichText=false
@@ -13044,7 +13046,6 @@ Visible=ar.ShowTabTitle or false,
 
 ao.Containers[as]=ar.UIElements.ContainerFrameCanvas
 ao.Tabs[as]=ar
-
 if ap.Default==true then
 Window.DefaultTab=ar
 task.defer(function()
