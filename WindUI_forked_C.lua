@@ -6446,6 +6446,16 @@ Locked=af.Locked or false,
 local ah=a.load'C'(af)
 
 ag.ParagraphFrame=ah
+if af.Monospace then
+local dl=ah.UIElements.Desc
+pcall(function()
+dl.FontFace=Font.fromEnum(Enum.Font.Code)
+dl.RichText=false
+dl.TextWrapped=false
+dl.TextXAlignment=Enum.TextXAlignment.Left
+if af.MonospaceSize then dl.TextSize=af.MonospaceSize end
+end)
+end
 if af.ScrollingFrame or af.ScrollFrame then
 local descLabel=ah.UIElements.Desc
 local descParent=descLabel.Parent
@@ -13035,6 +13045,15 @@ Visible=ar.ShowTabTitle or false,
 ao.Containers[as]=ar.UIElements.ContainerFrameCanvas
 ao.Tabs[as]=ar
 
+if ap.Default==true then
+Window.DefaultTab=ar
+task.defer(function()
+if not Window.Destroyed and ao.SelectedTab==nil and not ar.Locked and ao.Tabs[as]==ar then
+pcall(ao.SelectTab,ao,as)
+end
+end)
+end
+
 ar.ContainerFrame=ar.UIElements.ContainerFrameCanvas
 
 ak.AddSignal(ar.UIElements.Main.MouseButton1Click,function()
@@ -13194,6 +13213,9 @@ end
 
 function ar.Select(aB)
 return ao:SelectTab(ar.Index)
+end
+function ar.IsActive(aB)
+return ao.SelectedTab~=nil and ao.SelectedTab==ar.Index
 end
 
 task.spawn(function()
@@ -15846,6 +15868,34 @@ end
 
 function aw.SelectTab(H,J)
 G:SelectTab(J)
+end
+function aw.GetSelectedTab(H)
+return G.SelectedTab and G.Tabs[G.SelectedTab]or nil
+end
+local function ResolveTabIndex(J)
+if type(J)=="table"then return J.Index end
+if type(J)=="number"then return J end
+if type(J)=="string"then
+for idx,tab in next,G.Tabs do
+if tab.Title==J then return idx end
+end
+end
+return nil
+end
+function aw.IsInTab(H,J,IgnoreClosed)
+if aw.Destroyed or G.SelectedTab==nil then return false end
+if aw.Closed and not IgnoreClosed then return false end
+local idx=ResolveTabIndex(J)
+return idx~=nil and idx==G.SelectedTab
+end
+function aw.SetDefaultTab(H,J)
+local idx=ResolveTabIndex(J)
+if not idx or not G.Tabs[idx]then return false end
+aw.DefaultTab=G.Tabs[idx]
+if G.SelectedTab==nil and not G.Tabs[idx].Locked then
+G:SelectTab(idx)
+end
+return true
 end
 
 function aw.OnTabChanged(H,J)
