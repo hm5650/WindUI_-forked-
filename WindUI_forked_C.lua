@@ -12277,6 +12277,13 @@ if not canvas then return end
 
 local now=os.clock()
 local active=(not canvas:IsA"GuiObject"or canvas.Visible)and scroll.AbsoluteSize.Y>0
+if active then
+g.IdleAt=nil
+else
+
+if not g.IdleAt then g.IdleAt=now+HOLD+0.6 end
+if now>g.IdleAt then return end
+end
 
 local w=scroll.AbsoluteSize.X
 local sc=1
@@ -12351,6 +12358,7 @@ local scroll=f:FindFirstAncestorWhichIsA"ScrollingFrame"
 if scroll then
 local g=self:_group(scroll)
 g.Items[item]=true
+g.IdleAt=nil
 item.Group=g
 table.remove(pend,i)
 end
