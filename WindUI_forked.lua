@@ -6187,6 +6187,7 @@ aq.Text=h
 end
 
 function ah.SetDesc(g,h)
+if ah.Desc==h and ar.Text==(h or"")then return end
 ah.Desc=h
 ar.Text=h or""
 if not h then
@@ -11212,6 +11213,7 @@ ar.Text=aw
 end
 
 function an.SetDesc(av,aw)
+if an.Desc==aw and as and as.Text==aw then return end
 an.Desc=aw
 if not as then
 as=createTitle(aw,"Desc")
@@ -12277,6 +12279,13 @@ if not canvas then return end
 
 local now=os.clock()
 local active=(not canvas:IsA"GuiObject"or canvas.Visible)and scroll.AbsoluteSize.Y>0
+if active then
+g.IdleAt=nil
+else
+
+if not g.IdleAt then g.IdleAt=now+HOLD+0.6 end
+if now>g.IdleAt then return end
+end
 
 local w=scroll.AbsoluteSize.X
 local sc=1
@@ -12351,6 +12360,7 @@ local scroll=f:FindFirstAncestorWhichIsA"ScrollingFrame"
 if scroll then
 local g=self:_group(scroll)
 g.Items[item]=true
+g.IdleAt=nil
 item.Group=g
 table.remove(pend,i)
 end
