@@ -6187,6 +6187,7 @@ aq.Text=h
 end
 
 function ah.SetDesc(g,h)
+if ah.Desc==h and ar.Text==(h or"")then return end
 ah.Desc=h
 ar.Text=h or""
 if not h then
@@ -11212,6 +11213,7 @@ ar.Text=aw
 end
 
 function an.SetDesc(av,aw)
+if an.Desc==aw and as and as.Text==aw then return end
 an.Desc=aw
 if not as then
 as=createTitle(aw,"Desc")
